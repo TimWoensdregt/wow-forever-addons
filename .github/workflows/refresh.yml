@@ -1,0 +1,74 @@
+name: Refresh stat priorities
+
+on:
+  schedule:
+    - cron: "17 10 * * *"  # daily, ~4 AM Central
+  workflow_dispatch:
+    inputs:
+      force_release:
+        description: "Publish a new version even if nothing changed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scrape Wowhead
+        id: scrape
+        run: python tools/statprio.py refresh
+
+      - name: Stop if Wowhead couldn't be read at all
+        if: steps.scrape.outputs.read == '0'
+        run: |
+          echo "::error::No spec pages could be read from Wowhead. Data was not changed."
+          exit 1
+
+      - name: Decide whether to release
+        id: decide
+        run: |
+          # Release when priorities changed, on manual request, or weekly (Mondays)
+          # so the in-game "data is N days old" check stays accurate.
+          if [ "${{ steps.scrape.outputs.changed }}" != "0" ] || [ "${{ inputs.force_release }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$(date -u +%Y.%m.%d.%H%M)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit refreshed data
+        if: steps.decide.outputs.release == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data addons
+          git commit -m "Refresh stat priorities (${{ steps.scrape.outputs.changed }} changed)" || echo "No file changes"
+          git tag "v${{ steps.decide.outputs.version }}"
+          git push origin HEAD --tags
+
+      - name: Package and upload to CurseForge
+        if: steps.decide.outputs.release == 'true'
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
+        run: |
+          python tools/release.py --version "${{ steps.decide.outputs.version }}" \
+            --changelog "Stat priorities refreshed from Wowhead: ${{ steps.scrape.outputs.changed }} spec(s) changed, ${{ steps.scrape.outputs.failed }} kept older data."
+
+      - name: Keep the zip as a build artifact
+        if: steps.decide.outputs.release == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForeverStatPriority-${{ steps.decide.outputs.version }}
+          path: dist/*.zip

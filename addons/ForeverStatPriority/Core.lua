@@ -46,7 +46,7 @@ local function printSpec(classToken, spec, entry)
 end
 
 -- On entering a raid, say how old the data is, and warn if it's stale or some specs failed to refresh.
-local STALE_DAYS = 7
+local STALE_DAYS = 10
 
 local function dataAgeDays()
     local y, m, d = (data and data.fetched or ""):match("^(%d+)-(%d+)-(%d+)")
@@ -75,7 +75,7 @@ watcher:SetScript("OnEvent", function()
     local age = dataAgeDays()
     local failed = data.failed and #data.failed or 0
     if age and age > STALE_DAYS then
-        print(("|cffff5555Forever Stat Priority:|r data is %d days old (%s). Is the auto-refresh running on your PC?"):format(age, data.fetched))
+        print(("|cffff5555Forever Stat Priority:|r data is %d days old (%s). Update the addon in the CurseForge app."):format(age, data.fetched))
     elseif failed > 0 then
         print(("|cffffaa00Forever Stat Priority:|r data from %s, but %d spec(s) kept older data: %s"):format(
             data.fetched, failed, table.concat(data.failed, ", ")))

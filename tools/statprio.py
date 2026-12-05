@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -211,7 +212,7 @@ def parse_page(page: str) -> dict | None:
 
 
 def refresh(raw: dict, delay: float) -> tuple[list[str], list[str]]:
-    ok, failed = [], []
+    ok, failed, changed = [], [], []
     for i, (key, (_, _, role, path)) in enumerate(SPECS.items()):
         url = f"{BASE}/{path}"
         if i:
@@ -227,18 +228,20 @@ def refresh(raw: dict, delay: float) -> tuple[list[str], list[str]]:
             failed.append(key)
             continue
         entry = raw.setdefault(key, {"role": role, "caps": [], "notes": []})
-        changed = entry.get("priority") != parsed["priority"]
+        is_new = entry.get("priority") != parsed["priority"]
         entry["priority"] = parsed["priority"]
         entry["role"] = role
         if parsed["updated"]:
             entry["updated"] = parsed["updated"]
-        print(f"  {'NEW ' if changed else 'same'}  {key:22s} {len(parsed['priority'])} stats")
+        print(f"  {'NEW ' if is_new else 'same'}  {key:22s} {len(parsed['priority'])} stats")
         ok.append(key)
+        if is_new:
+            changed.append(key)
     meta = raw.setdefault("_meta", {})
     if ok:  # only advance the date if something was actually refreshed
         meta["fetched"] = dt.date.today().isoformat()
     meta["failed"] = failed
-    return ok, failed
+    return ok, failed, changed
 
 
 # --------------------------------------------------------------------------- normalizing
@@ -403,9 +406,12 @@ def main() -> None:
     raw = json.loads(RAW.read_text(encoding="utf-8"))
     if args.command == "refresh":
         print(f"Refreshing {len(SPECS)} specs from Wowhead...")
-        ok, failed = refresh(raw, args.delay)
+        ok, failed, changed = refresh(raw, args.delay)
         RAW.write_text(json.dumps(raw, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{len(ok)} updated, {len(failed)} kept their previous data.")
+        print(f"{len(ok)} read, {len(changed)} changed, {len(failed)} kept their previous data.")
+        if os.environ.get("GITHUB_OUTPUT"):  # let the GitHub workflow decide whether to release
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                out.write(f"read={len(ok)}\nchanged={len(changed)}\nfailed={len(failed)}\n")
     build(raw, args.install)
 
 
