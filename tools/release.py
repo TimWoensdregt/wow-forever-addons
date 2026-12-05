@@ -5,10 +5,11 @@ Used by .github/workflows/refresh.yml; can also be run by hand.
 
   python tools/release.py --version 2026.12.05 [--changelog "text"] [--dry-run]
 
-Environment:
-  CF_API_TOKEN   CurseForge upload token (https://legacy.curseforge.com/account/api-tokens)
-  CF_PROJECT_ID  numeric CurseForge project id of the addon
-Without both, the zip is built but not uploaded.
+Configuration:
+  CF_PROJECT_ID  numeric CurseForge project id (env var, or "cf_project_id" in release.json)
+  CF_API_TOKEN   CurseForge upload token. Optional when the network proxy injects the
+                 X-Api-Token header for wow.curseforge.com (Claude environment network secret).
+Without a project id, the zip is built but not uploaded.
 """
 from __future__ import annotations
 
@@ -51,13 +52,14 @@ def interface_version() -> str:
     return m.group(1) if m else ""
 
 
-def cf_request(path: str, token: str, data: bytes | None = None, headers: dict | None = None):
-    req = urllib.request.Request(CF_BASE + path, data=data, headers={"X-Api-Token": token, **(headers or {})})
+def cf_request(path: str, token: str | None, data: bytes | None = None, headers: dict | None = None):
+    auth = {"X-Api-Token": token} if token else {}
+    req = urllib.request.Request(CF_BASE + path, data=data, headers={**auth, **(headers or {})})
     with urllib.request.urlopen(req, timeout=60) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def forever_game_versions(token: str) -> list[int]:
+def forever_game_versions(token: str | None) -> list[int]:
     versions = [v for v in cf_request("/game/versions", token) if v.get("gameVersionTypeID") == FOREVER_VERSION_TYPE]
     if not versions:
         sys.exit("CurseForge returned no WoW Forever game versions; check FOREVER_VERSION_TYPE.")
@@ -72,7 +74,7 @@ def forever_game_versions(token: str) -> list[int]:
     return [newest["id"]]
 
 
-def upload(zip_path: Path, version: str, changelog: str, token: str, project: str) -> None:
+def upload(zip_path: Path, version: str, changelog: str, token: str | None, project: str) -> None:
     metadata = {
         "changelog": changelog,
         "changelogType": "markdown",
@@ -103,11 +105,15 @@ def main() -> None:
 
     zip_path = build_zip(args.version)
     print(f"Built {zip_path.relative_to(ROOT)}")
-    token, project = os.environ.get("CF_API_TOKEN"), os.environ.get("CF_PROJECT_ID")
+    token = os.environ.get("CF_API_TOKEN")
+    project = os.environ.get("CF_PROJECT_ID")
+    config = ROOT / "release.json"
+    if not project and config.exists():
+        project = str(json.loads(config.read_text(encoding="utf-8")).get("cf_project_id") or "")
     if args.dry_run:
         return
-    if not (token and project):
-        print("CF_API_TOKEN / CF_PROJECT_ID not set; skipping CurseForge upload.")
+    if not project:
+        print("No CurseForge project id (CF_PROJECT_ID or release.json); skipping upload.")
         return
     upload(zip_path, args.version, args.changelog, token, project)
 

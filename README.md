@@ -20,20 +20,18 @@ has the Wowhead text, recognized stat keys (HIT, CRIT, SPELL_POWER, ...), any ca
 Install **Forever Stat Priority** from CurseForge like any other addon. Nothing else is
 needed: there's no setup on your PC.
 
-Addons can't go online, so the data ships inside the addon. A GitHub Actions job
-(`.github/workflows/refresh.yml`) scrapes Wowhead every day. When any spec's priority
-changed, and at least once a week, it publishes a new version to CurseForge, and the
-CurseForge app updates the addon automatically. When you enter a raid, the addon prints
-how old its data is and warns if it's more than 10 days old.
+Addons can't go online, so the data ships inside the addon. A weekly Claude scheduled
+task runs `tools/weekly.sh` in the `wow-forever-addons` cloud environment (allowed to
+reach www.wowhead.com and wow.curseforge.com): it scrapes Wowhead, commits the data,
+tags a version and uploads it to CurseForge. The CurseForge app then updates the addon
+automatically. When you enter a raid, the addon prints how old its data is and warns if
+it's more than 10 days old.
 
 ### Maintainer setup (once)
 
-1. Create the project on CurseForge (WoW, Forever) and note its numeric project id.
-2. Create an API token at https://legacy.curseforge.com/account/api-tokens.
-3. In this GitHub repo: Settings > Secrets and variables > Actions:
-   - secret `CF_API_TOKEN` = the token
-   - variable `CF_PROJECT_ID` = the project id
-4. Actions > Refresh stat priorities > Run workflow (tick "force release") to publish the first version.
+1. CurseForge project id goes in `release.json` (`cf_project_id`).
+2. The CurseForge API token is a network secret on the `wow-forever-addons` Claude
+   environment: host `wow.curseforge.com`, header `X-Api-Token`. It never lives in this repo.
 
 Local tools: `python tools/statprio.py refresh` (scrape) or `build` (rebuild outputs),
 and `python tools/release.py --version X --dry-run` (build the zip into dist/).
