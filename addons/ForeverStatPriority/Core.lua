@@ -45,6 +45,45 @@ local function printSpec(classToken, spec, entry)
     end
 end
 
+-- On entering a raid, say how old the data is, and warn if it's stale or some specs failed to refresh.
+local STALE_DAYS = 7
+
+local function dataAgeDays()
+    local y, m, d = (data and data.fetched or ""):match("^(%d+)-(%d+)-(%d+)")
+    if not y then return nil end
+    local fetched = time({ year = tonumber(y), month = tonumber(m), day = tonumber(d), hour = 12 })
+    return math.floor((time() - fetched) / 86400)
+end
+API.DataAgeDays = dataAgeDays
+
+local lastInstance
+local watcher = CreateFrame("Frame")
+watcher:RegisterEvent("PLAYER_ENTERING_WORLD")
+watcher:SetScript("OnEvent", function()
+    local inInstance, instanceType = IsInInstance()
+    local _, _, _, _, _, _, _, instanceID = GetInstanceInfo()
+    if not (inInstance and instanceType == "raid") then
+        lastInstance = nil
+        return
+    end
+    if lastInstance == instanceID then return end -- only once per raid, not on every loading screen
+    lastInstance = instanceID
+    if not data then
+        print("|cffff5555Forever Stat Priority:|r no data loaded.")
+        return
+    end
+    local age = dataAgeDays()
+    local failed = data.failed and #data.failed or 0
+    if age and age > STALE_DAYS then
+        print(("|cffff5555Forever Stat Priority:|r data is %d days old (%s). Is the auto-refresh running on your PC?"):format(age, data.fetched))
+    elseif failed > 0 then
+        print(("|cffffaa00Forever Stat Priority:|r data from %s, but %d spec(s) kept older data: %s"):format(
+            data.fetched, failed, table.concat(data.failed, ", ")))
+    else
+        print(("|cff33ff99Forever Stat Priority:|r data from %s."):format(data.fetched or "?"))
+    end
+end)
+
 SLASH_FOREVERSTATPRIO1 = "/statprio"
 SlashCmdList.FOREVERSTATPRIO = function(msg)
     if not data then

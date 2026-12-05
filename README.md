@@ -20,20 +20,24 @@ has the Wowhead text, recognized stat keys (HIT, CRIT, SPELL_POWER, ...), any ca
 Copy `addons/ForeverStatPriority` into
 `<World of Warcraft>/_forever_/Interface/AddOns/`.
 
-### Refresh before raid
+### Automatic refresh (set up once)
 
-Addons can't reach the internet, so the data is refreshed outside the game.
-Needs Python 3 (https://www.python.org/downloads/, tick "Add to PATH" on Windows).
+Addons can't reach the internet or start programs, so the refresh runs on your PC
+in the background instead, and the addon reports on it when you enter a raid.
 
-1. Close WoW or stay at the login screen (or just /reload afterwards).
-2. Windows: double-click `refresh.bat`. Mac: double-click `refresh.command`.
-   Both scrape Wowhead, rebuild the data and copy the addon into your AddOns folder.
-   Edit the `ADDONS` path at the top of the script once if your game isn't in the
-   default location.
-3. `/reload` in game.
+1. Install Python 3 (https://www.python.org/downloads/, tick "Add python.exe to PATH").
+2. Windows: double-click `setup-autorefresh.bat`. Mac: double-click `setup-autorefresh.command`.
+   It finds your AddOns folder (or asks once), then refreshes at login and every 4 hours.
+3. That's it. The game loads the newest data whenever you log in or `/reload`.
+   When you enter a raid, the addon prints the data date, and warns if it's more than
+   7 days old or some specs couldn't be refreshed. Details are in `refresh.log`.
 
-Manual: `python tools/statprio.py refresh --install "<AddOns folder>"`.
-Specs whose page can't be read keep their previous data, and the script says which.
+Manual refresh any time: `refresh.bat` / `refresh.command`, or
+`python tools/statprio.py refresh --install "<AddOns folder>"`.
+Specs whose page can't be read keep their previous data.
+
+To turn it off on Windows, open PowerShell and run
+`Unregister-ScheduledTask -TaskName "WoW Forever Stat Priority Refresh"`.
 
 Data files: `data/statprio/raw.json` (scraped text, edit by hand if needed) and
 `data/statprio/statprio.json` (normalized). After editing raw.json, run
