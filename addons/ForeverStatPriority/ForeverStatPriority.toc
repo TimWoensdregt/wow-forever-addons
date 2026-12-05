@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Forever Stat Priority
+## Notes: Wowhead stat priorities for every WoW Forever spec. /statprio
+## Author: Tim
+## Version: 0.1.0
+## Category: Data
+
+StatPriority.lua
+Core.lua
