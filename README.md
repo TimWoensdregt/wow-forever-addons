@@ -21,9 +21,9 @@ Install **Forever Stat Priority** from CurseForge like any other addon. Nothing 
 needed: there's no setup on your PC.
 
 Addons can't go online, so the data ships inside the addon. A weekly Claude scheduled
-task runs `tools/weekly.sh` in the `wow-forever-addons` cloud environment (allowed to
-reach www.wowhead.com and wow.curseforge.com): it scrapes Wowhead, commits the data,
-tags a version and uploads it to CurseForge. The CurseForge app then updates the addon
+task reads each spec's Wowhead page (Wowhead blocks plain scripts from cloud machines,
+so it uses Claude's web fetch), updates `data/statprio/raw.json`, then runs
+`tools/publish.sh`, which commits, tags and uploads a new version to CurseForge. The CurseForge app then updates the addon
 automatically. When you enter a raid, the addon prints how old its data is and warns if
 it's more than 10 days old.
 
