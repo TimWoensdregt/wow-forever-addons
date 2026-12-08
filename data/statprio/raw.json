@@ -1,8 +1,9 @@
 {
   "_meta": {
     "source": "Wowhead WoW: Forever class guides (stat priority pages)",
-    "fetched": "2026-12-05",
-    "note": "Initial seed pulled 2026-12-05. Refresh with tools/refresh_statprio.py."
+    "fetched": "2026-12-08",
+    "note": "Initial seed pulled 2026-12-05. Refresh with tools/refresh_statprio.py.",
+    "failed": []
   },
   "warrior/arms": {
     "role": "dps",
@@ -21,7 +22,7 @@
   "warrior/protection": {
     "role": "tank",
     "updated": "2026/11/21",
-    "priority": ["Expertise (6.5%) Soft Cap", "Stamina", "Hit (8%) Melee Cap", "Expertise (14%) Hard Cap", "Crit", "Armor", "Agility", "Block Value", "Attack Power/Strength", "Defense until 440", "Haste", "Defense after 440", "Parry", "Dodge", "Block Chance"],
+    "priority": ["Expertise (6.5%) — Soft Cap", "Stamina", "Hit (8%) — Melee Cap", "Expertise (14%) — Hard Cap", "Crit", "Armor", "Agility", "Block Value", "Attack Power/Strength", "Defense until 440", "Haste", "Defense after 440", "Parry", "Dodge", "Block Chance"],
     "caps": ["Expertise soft cap 6.5%, hard cap 14%", "Melee hit cap 8%", "440 total Defense"],
     "notes": ["1 Stamina = 10 Health", "20 Strength = 1 Block Value"]
   },
@@ -35,27 +36,27 @@
   "paladin/protection": {
     "role": "tank",
     "updated": "2026/10/28",
-    "priority": ["Stamina", "Spell Power", "Hit (8%) Melee Cap", "Defense until 440", "Armor", "Expertise (6.5%) Soft Cap", "Agility", "Block Chance", "Defense after 440", "Parry", "Dodge", "Crit", "Hit (17%) Spell Cap", "Expertise (14%) Hard Cap", "Haste", "Strength", "Intellect"],
+    "priority": ["Stamina", "Spell Power", "Hit (8%) — Melee Cap", "Defense until 440", "Armor", "Expertise (6.5%) — Soft Cap", "Agility", "Block Chance", "Defense after 440", "Parry", "Dodge", "Crit", "Hit (17%) — Spell Cap", "Expertise (14%) — Hard Cap", "Haste", "Strength", "Intellect"],
     "caps": ["Melee hit cap 8%, spell hit cap 17%", "Expertise soft cap 6.5%, hard cap 14%", "440 total Defense"],
     "notes": ["1 Stamina = 10 Health"]
   },
   "paladin/retribution": {
     "role": "dps",
     "updated": "2026/11/23",
-    "priority": ["Hit Chance", "Expertise", "Critical Strike", "Haste", "Weapon Skill", "Weapon DPS", "Strength", "Spell Damage", "Agility", "Intellect", "Attack Power", "Spell Piercing", "Stamina"],
+    "priority": ["Hit Chance (1%)", "Expertise (1%)", "Critical Strike (1%)", "Haste (1%)", "Weapon Skill (+1)", "Weapon DPS (+1)", "Strength", "Spell Damage", "Agility", "Intellect", "Attack Power", "Spell Piercing", "Stamina"],
     "caps": ["Melee hit cap 8%", "Spell hit cap 17% (Holy)", "Expertise soft cap 6.5%, hard cap 14%"],
     "notes": ["1% Hit = 71.4 AP", "1% Expertise = 52.9 AP", "1% Crit = 37.6 AP", "1% Haste = 36.9 AP", "+1 Weapon Skill = 32 AP"]
   },
   "hunter/beast-mastery": {
     "role": "dps",
-    "updated": "2026/11/20",
+    "updated": "2026/12/04",
     "priority": ["% Hit Chance until 8%", "% Critical Strike Chance", "% Haste", "Agility", "Intellect", "(Ranged) Attack Power", "Spirit", "Stamina"],
     "caps": ["8% hit for yellow hits vs bosses"],
     "notes": ["1 Agility = 2 ranged Attack Power", "53 Agility = 1% Critical Strike Chance", "1 Intellect = 1 ranged AP with Careful Aim"]
   },
   "hunter/marksmanship": {
     "role": "dps",
-    "updated": "2026/11/20",
+    "updated": "2026/12/04",
     "priority": ["% Hit Chance until 8%", "% Critical Strike Chance", "% Haste", "Agility", "Intellect", "(Ranged) Attack Power", "Spirit", "Stamina"],
     "caps": ["8% hit for yellow hits vs bosses"],
     "notes": ["2 ranged AP per Agility", "53 Agility = 1% Critical Strike Chance", "1 Intellect = 1 ranged AP with Careful Aim"]
@@ -97,7 +98,7 @@
   },
   "priest/holy": {
     "role": "healer",
-    "updated": "2026/10/31",
+    "updated": "2026/12/06",
     "priority": ["Healing Power", "Intellect", "Mana per 5 seconds", "Spirit", "Spell Critical Strike Chance", "Stamina"],
     "caps": [],
     "notes": ["1 Intellect = 15 Mana", "59.2 Intellect = 1% Spell Critical Strike Chance"]
@@ -112,28 +113,28 @@
   "shaman/elemental": {
     "role": "dps",
     "updated": "2026/11/22",
-    "priority": ["Haste / Cast Speed", "Hit Chance until 17%", "Critical Strike Chance", "Spell Piercing", "Spell Damage", "Nature Damage / Fire Damage", "Intellect", "Spirit", "Stamina"],
+    "priority": ["Haste / Cast Speed", "Hit Chance until 17%", "Critical Strike Chance", "Spell Piercing", "Spell Damage", "Nature Damage / Fire Damage", "Intellect", "Spirit", "Strength (Only while leveling)", "Stamina"],
     "caps": ["Spell hit cap 17%"],
     "notes": ["10 Spell Piercing vs no resistance = about 1.8% damage at 60"]
   },
   "shaman/enhancement": {
     "role": "dps",
-    "updated": "2026/11/16",
-    "priority": ["Hit Chance to minimum 8%", "Expertise to 6.5%", "Critical Strike Chance", "Strength", "Intellect", "Spell Piercing", "Haste", "Agility", "Spell Damage", "Attack Power", "Spirit", "Stamina"],
+    "updated": "2026/12/06",
+    "priority": ["Hit Chance to minimum 8%", "Expertise to 6.5%", "Critical Strike Chance", "Haste", "Intellect", "Strength", "Spell Damage", "Spell Piercing", "Agility", "Attack Power", "Spirit", "Stamina"],
     "caps": ["Melee hit 8% (worth going above for spells, 17%)", "Expertise 6.5%"],
     "notes": ["2 melee AP per Strength"]
   },
   "shaman/restoration": {
     "role": "healer",
     "updated": "2026/11/01",
-    "priority": ["Spell Healing", "Critical Strike Chance", "Haste / Cast Speed", "Intellect", "Spirit", "Mp5"],
+    "priority": ["Spell Healing", "Critical Strike Chance", "Haste / Cast Speed", "Intellect", "Spirit", "Mp5", "Spell Damage (Only while leveling)"],
     "caps": [],
     "notes": ["15 Mana and 0.0169% Spell Crit per Intellect"]
   },
   "mage/arcane": {
     "role": "dps",
-    "updated": "2026/11/17",
-    "priority": ["Hit Chance until 17%", "Spell Damage", "Critical Strike Chance", "Spell Piercing", "Haste", "Intellect", "Spirit", "Stamina"],
+    "updated": "2026/12/05",
+    "priority": ["Hit Chance until 17%", "Spell Damage", "Critical Strike Chance", "Haste", "Spell Piercing", "Intellect", "Spirit", "Stamina"],
     "caps": ["Spell hit cap 17% (can fully cap, unlike Classic)"],
     "notes": ["59.5 Intellect = 1% Critical Strike Chance"]
   },
@@ -147,56 +148,56 @@
   "mage/frost": {
     "role": "dps",
     "updated": "2026/10/29",
-    "priority": ["Hit Chance until 11-12% (5-6 from talents)", "Critical Strike Chance", "Spell Damage (+Frost and Arcane Damage)", "Intellect", "Spirit", "Stamina"],
+    "priority": ["Hit Chance until 11-12% (you'll get 5-6 from talents)", "Critical Strike Chance", "Spell Damage (+Frost and Arcane Damage)", "Intellect", "Spirit", "Stamina"],
     "caps": ["Spell hit cap 17%; talents give 5-6%"],
     "notes": ["60 Intellect = 1% Spell Critical Strike Chance"]
   },
   "warlock/affliction": {
     "role": "dps",
-    "updated": "2026/12/01",
-    "priority": ["Spell Power / + Shadow Damage", "Crit Chance", "Hit Chance (up to 12% from gear with 5/5 Suppression)", "Haste", "Spell Pierce", "Intellect", "Spirit"],
+    "updated": "2026/12/05",
+    "priority": ["Spell Power / + Shadow Damage", "Crit Chance", "Hit Chance (up to 12% from gear with 5/5 Suppression)", "Haste", "Intellect", "Spell Pierce", "Spirit"],
     "caps": ["12% hit from gear with 5/5 Suppression"],
     "notes": ["1% Crit = ~9 SP (Wrack) / 11 SP (SM Ruin)", "1 Spell Pierce = ~1.25 SP (Wrack)"]
   },
   "warlock/demonology": {
     "role": "dps",
-    "updated": "2026/12/01",
-    "priority": ["Spell Power / + Fire or + Shadow Damage (matching build)", "Hit Chance (17% from gear, minus 1% per Suppression point)", "Crit Chance", "Haste", "Spell Pierce", "Intellect", "Spirit"],
+    "updated": "2026/12/05",
+    "priority": ["Spell Power / + Fire Damage or + Shadow Damage (matching your build)", "Hit Chance (17% from gear, minus 1% per point in Suppression)", "Crit Chance", "Haste", "Spell Pierce", "Intellect", "Spirit"],
     "caps": ["Spell hit cap 17%"],
     "notes": ["1% Hit = ~10 SP", "1% Haste = ~6-7 SP"]
   },
   "warlock/destruction": {
     "role": "dps",
-    "updated": "2026/12/01",
-    "priority": ["Spell Power / + Fire Damage", "Crit Chance", "Hit Chance (up to 12% from gear with 5/5 Suppression)", "Haste", "Spell Pierce", "Intellect", "Spirit"],
+    "updated": "2026/12/05",
+    "priority": ["Spell Power / + Fire Damage", "Hit Chance (up to 12% from gear with 5/5 Suppression)", "Crit Chance", "Haste", "Spell Pierce", "Intellect", "Spirit"],
     "caps": ["12% hit from gear with 5/5 Suppression"],
     "notes": ["1% Crit or Hit = ~9 SP", "+Fire Damage = 2/3 of Spell Power, +Shadow = 1/3", "1% Haste = ~7 SP"]
   },
   "druid/balance": {
     "role": "dps",
-    "updated": "2026/10/30",
-    "priority": ["Hit Chance until 17%", "Spell Damage", "Spell Penetration", "Critical Strike Chance", "Haste", "Intellect", "Spirit", "Stamina"],
+    "updated": "2026/12/05",
+    "priority": ["Spell Penetration - 1.98 sp per Spell Pierce", "Hit Chance until 17% - 11.73 sp per 1% of hit", "Critical Strike Chance - 10.82 sp per 1% of Critical Strike Chance", "Haste - 9.66 sp per 1% of Haste", "Spell Damage", "Arcane Damage - 0.62 sp per Arcane Damage", "Nature Damage - 0.38 sp per Nature Damage", "Intellect 0.27 sp per int", "Spirit - 0.05 sp per Spirit", "Stamina"],
     "caps": ["Spell hit cap 17%"],
     "notes": ["60 Intellect = 1% Spell Critical Strike Chance"]
   },
   "druid/feral": {
     "role": "dps",
     "updated": "2026/12/04",
-    "priority": ["Critical Strike Chance", "Hit Chance (8% cap)", "Reduced Dodge/Parry Chance (6.5% cap)", "Haste", "Weapon DPS", "Agility = Strength", "Attack Power", "Intellect", "Spirit", "Stamina"],
+    "priority": ["1% Critical Strike Chance", "1% Hit Chance (8% cap)", "1% Reduced Dodge/Parry Chance (6.5% cap)", "1% Haste", "Weapon DPS", "Agility = Strength", "Attack Power", "Intellect", "Spirit", "Stamina"],
     "caps": ["Melee hit 8%", "Expertise 6.5%"],
     "notes": ["1 Strength = 2 Melee AP", "1 Agility = 1 Melee AP", "20 Agility = 1% Crit"]
   },
   "druid/feral-tank": {
     "role": "tank",
-    "updated": "2026/12/02",
-    "priority": ["Stamina", "Defense until 440", "Armor", "Agility", "Avoidance", "Defense after 440", "Reduced Chance to Be Dodged/Parried", "Hit", "Crit", "Haste", "Feral Combat Skill", "Weapon DPS", "Strength"],
+    "updated": "2026/12/06",
+    "priority": ["Stamina", "Defense (<440 Skill, Thick Hide)", "Armor", "Defense (>440, Thick Hide)", "Agility", "Avoidance", "Defense (Otherwise)", "Expertise (Reduced Chance to be Dodged/Parried)", "Hit", "Crit", "Haste", "Weapon DPS", "Strength", "Agility", "Feral Combat Skill"],
     "caps": ["Melee hit 8%", "Expertise soft cap 6.5%, hard cap 14%", "440 total Defense"],
     "notes": ["20 Agility = 1% Crit and 1% Dodge"]
   },
   "druid/restoration": {
     "role": "healer",
     "updated": "2026/11/01",
-    "priority": ["Spell Healing", "Crit Chance", "Spell Haste", "Spirit", "Intellect", "MP5", "Stamina"],
+    "priority": ["Spell Healing", "Critical Strike Chance", "Spell Haste", "Spirit", "Intellect", "MP5", "Stamina"],
     "caps": [],
     "notes": ["1 Spirit = 0.3 MP5 with Reflection, roughly 1 Spell Healing per Spirit"]
   }
