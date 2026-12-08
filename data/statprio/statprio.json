@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05T21:03:40",
-  "fetched": "2026-12-05",
+  "generated": "2026-12-08T01:45:01",
+  "fetched": "2026-12-08",
   "failed": [],
   "source": "Wowhead WoW: Forever class guides",
   "specs": {
@@ -194,7 +194,7 @@
       "priority": [
         {
           "rank": 1,
-          "text": "Expertise (6.5%) Soft Cap",
+          "text": "Expertise (6.5%) — Soft Cap",
           "stats": [
             "EXPERTISE"
           ],
@@ -216,7 +216,7 @@
         },
         {
           "rank": 3,
-          "text": "Hit (8%) Melee Cap",
+          "text": "Hit (8%) — Melee Cap",
           "stats": [
             "HIT"
           ],
@@ -229,7 +229,7 @@
         },
         {
           "rank": 4,
-          "text": "Expertise (14%) Hard Cap",
+          "text": "Expertise (14%) — Hard Cap",
           "stats": [
             "EXPERTISE"
           ],
@@ -437,7 +437,7 @@
         },
         {
           "rank": 3,
-          "text": "Hit (8%) Melee Cap",
+          "text": "Hit (8%) — Melee Cap",
           "stats": [
             "HIT"
           ],
@@ -472,7 +472,7 @@
         },
         {
           "rank": 6,
-          "text": "Expertise (6.5%) Soft Cap",
+          "text": "Expertise (6.5%) — Soft Cap",
           "stats": [
             "EXPERTISE"
           ],
@@ -543,7 +543,7 @@
         },
         {
           "rank": 13,
-          "text": "Hit (17%) Spell Cap",
+          "text": "Hit (17%) — Spell Cap",
           "stats": [
             "SPELL_HIT"
           ],
@@ -556,7 +556,7 @@
         },
         {
           "rank": 14,
-          "text": "Expertise (14%) Hard Cap",
+          "text": "Expertise (14%) — Hard Cap",
           "stats": [
             "EXPERTISE"
           ],
@@ -613,43 +613,59 @@
       "priority": [
         {
           "rank": 1,
-          "text": "Hit Chance",
+          "text": "Hit Chance (1%)",
           "stats": [
             "HIT"
           ],
-          "cap": null,
+          "cap": {
+            "value": 1.0,
+            "unit": "percent",
+            "after": false
+          },
           "weight": 1.0
         },
         {
           "rank": 2,
-          "text": "Expertise",
+          "text": "Expertise (1%)",
           "stats": [
             "EXPERTISE"
           ],
-          "cap": null,
+          "cap": {
+            "value": 1.0,
+            "unit": "percent",
+            "after": false
+          },
           "weight": 0.923
         },
         {
           "rank": 3,
-          "text": "Critical Strike",
+          "text": "Critical Strike (1%)",
           "stats": [
             "CRIT"
           ],
-          "cap": null,
+          "cap": {
+            "value": 1.0,
+            "unit": "percent",
+            "after": false
+          },
           "weight": 0.846
         },
         {
           "rank": 4,
-          "text": "Haste",
+          "text": "Haste (1%)",
           "stats": [
             "HASTE"
           ],
-          "cap": null,
+          "cap": {
+            "value": 1.0,
+            "unit": "percent",
+            "after": false
+          },
           "weight": 0.769
         },
         {
           "rank": 5,
-          "text": "Weapon Skill",
+          "text": "Weapon Skill (+1)",
           "stats": [
             "WEAPON_SKILL"
           ],
@@ -658,7 +674,7 @@
         },
         {
           "rank": 6,
-          "text": "Weapon DPS",
+          "text": "Weapon DPS (+1)",
           "stats": [
             "WEAPON_DPS"
           ],
@@ -747,7 +763,7 @@
       "spec": "Beast Mastery",
       "role": "dps",
       "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/stat-priority-pve-dps",
-      "updated": "2026/11/20",
+      "updated": "2026/12/04",
       "priority": [
         {
           "rank": 1,
@@ -840,7 +856,7 @@
       "spec": "Marksmanship",
       "role": "dps",
       "url": "https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/stat-priority-pve-dps",
-      "updated": "2026/11/20",
+      "updated": "2026/12/04",
       "priority": [
         {
           "rank": 1,
@@ -1472,7 +1488,7 @@
       "spec": "Holy",
       "role": "healer",
       "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/stat-priority-pve-healer",
-      "updated": "2026/10/31",
+      "updated": "2026/12/06",
       "priority": [
         {
           "rank": 1,
@@ -1635,7 +1651,7 @@
             "unit": "percent",
             "after": false
           },
-          "weight": 0.889
+          "weight": 0.9
         },
         {
           "rank": 3,
@@ -1644,7 +1660,7 @@
             "CRIT"
           ],
           "cap": null,
-          "weight": 0.778
+          "weight": 0.8
         },
         {
           "rank": 4,
@@ -1653,7 +1669,7 @@
             "SPELL_PEN"
           ],
           "cap": null,
-          "weight": 0.667
+          "weight": 0.7
         },
         {
           "rank": 5,
@@ -1662,7 +1678,7 @@
             "SPELL_POWER"
           ],
           "cap": null,
-          "weight": 0.556
+          "weight": 0.6
         },
         {
           "rank": 6,
@@ -1671,7 +1687,7 @@
             "SCHOOL_DAMAGE"
           ],
           "cap": null,
-          "weight": 0.444
+          "weight": 0.5
         },
         {
           "rank": 7,
@@ -1680,7 +1696,7 @@
             "INTELLECT"
           ],
           "cap": null,
-          "weight": 0.333
+          "weight": 0.4
         },
         {
           "rank": 8,
@@ -1689,16 +1705,25 @@
             "SPIRIT"
           ],
           "cap": null,
-          "weight": 0.222
+          "weight": 0.3
         },
         {
           "rank": 9,
+          "text": "Strength (Only while leveling)",
+          "stats": [
+            "STRENGTH"
+          ],
+          "cap": null,
+          "weight": 0.2
+        },
+        {
+          "rank": 10,
           "text": "Stamina",
           "stats": [
             "STAMINA"
           ],
           "cap": null,
-          "weight": 0.111
+          "weight": 0.1
         }
       ],
       "caps": [
@@ -1713,7 +1738,7 @@
       "spec": "Enhancement",
       "role": "dps",
       "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/stat-priority-pve-dps",
-      "updated": "2026/11/16",
+      "updated": "2026/12/06",
       "priority": [
         {
           "rank": 1,
@@ -1752,9 +1777,9 @@
         },
         {
           "rank": 4,
-          "text": "Strength",
+          "text": "Haste",
           "stats": [
-            "STRENGTH"
+            "HASTE"
           ],
           "cap": null,
           "weight": 0.75
@@ -1770,36 +1795,36 @@
         },
         {
           "rank": 6,
-          "text": "Spell Piercing",
+          "text": "Strength",
           "stats": [
-            "SPELL_PEN"
+            "STRENGTH"
           ],
           "cap": null,
           "weight": 0.583
         },
         {
           "rank": 7,
-          "text": "Haste",
+          "text": "Spell Damage",
           "stats": [
-            "HASTE"
+            "SPELL_POWER"
           ],
           "cap": null,
           "weight": 0.5
         },
         {
           "rank": 8,
-          "text": "Agility",
+          "text": "Spell Piercing",
           "stats": [
-            "AGILITY"
+            "SPELL_PEN"
           ],
           "cap": null,
           "weight": 0.417
         },
         {
           "rank": 9,
-          "text": "Spell Damage",
+          "text": "Agility",
           "stats": [
-            "SPELL_POWER"
+            "AGILITY"
           ],
           "cap": null,
           "weight": 0.333
@@ -1863,7 +1888,7 @@
             "CRIT"
           ],
           "cap": null,
-          "weight": 0.833
+          "weight": 0.857
         },
         {
           "rank": 3,
@@ -1872,7 +1897,7 @@
             "HASTE"
           ],
           "cap": null,
-          "weight": 0.667
+          "weight": 0.714
         },
         {
           "rank": 4,
@@ -1881,7 +1906,7 @@
             "INTELLECT"
           ],
           "cap": null,
-          "weight": 0.5
+          "weight": 0.571
         },
         {
           "rank": 5,
@@ -1890,7 +1915,7 @@
             "SPIRIT"
           ],
           "cap": null,
-          "weight": 0.333
+          "weight": 0.429
         },
         {
           "rank": 6,
@@ -1899,7 +1924,16 @@
             "MP5"
           ],
           "cap": null,
-          "weight": 0.167
+          "weight": 0.286
+        },
+        {
+          "rank": 7,
+          "text": "Spell Damage (Only while leveling)",
+          "stats": [
+            "SPELL_POWER"
+          ],
+          "cap": null,
+          "weight": 0.143
         }
       ],
       "caps": [],
@@ -1912,7 +1946,7 @@
       "spec": "Arcane",
       "role": "dps",
       "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/stat-priority-pve-dps",
-      "updated": "2026/11/17",
+      "updated": "2026/12/05",
       "priority": [
         {
           "rank": 1,
@@ -1947,18 +1981,18 @@
         },
         {
           "rank": 4,
-          "text": "Spell Piercing",
+          "text": "Haste",
           "stats": [
-            "SPELL_PEN"
+            "HASTE"
           ],
           "cap": null,
           "weight": 0.625
         },
         {
           "rank": 5,
-          "text": "Haste",
+          "text": "Spell Piercing",
           "stats": [
-            "HASTE"
+            "SPELL_PEN"
           ],
           "cap": null,
           "weight": 0.5
@@ -2098,7 +2132,7 @@
       "priority": [
         {
           "rank": 1,
-          "text": "Hit Chance until 11-12% (5-6 from talents)",
+          "text": "Hit Chance until 11-12% (you'll get 5-6 from talents)",
           "stats": [
             "SPELL_HIT"
           ],
@@ -2167,7 +2201,7 @@
       "spec": "Affliction",
       "role": "dps",
       "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/stat-priority-pve-dps",
-      "updated": "2026/12/01",
+      "updated": "2026/12/05",
       "priority": [
         {
           "rank": 1,
@@ -2211,18 +2245,18 @@
         },
         {
           "rank": 5,
-          "text": "Spell Pierce",
+          "text": "Intellect",
           "stats": [
-            "SPELL_PEN"
+            "INTELLECT"
           ],
           "cap": null,
           "weight": 0.429
         },
         {
           "rank": 6,
-          "text": "Intellect",
+          "text": "Spell Pierce",
           "stats": [
-            "INTELLECT"
+            "SPELL_PEN"
           ],
           "cap": null,
           "weight": 0.286
@@ -2250,11 +2284,11 @@
       "spec": "Demonology",
       "role": "dps",
       "url": "https://www.wowhead.com/forever/guide/classes/warlock/demonology/stat-priority-pve-dps",
-      "updated": "2026/12/01",
+      "updated": "2026/12/05",
       "priority": [
         {
           "rank": 1,
-          "text": "Spell Power / + Fire or + Shadow Damage (matching build)",
+          "text": "Spell Power / + Fire Damage or + Shadow Damage (matching your build)",
           "stats": [
             "SPELL_POWER"
           ],
@@ -2263,7 +2297,7 @@
         },
         {
           "rank": 2,
-          "text": "Hit Chance (17% from gear, minus 1% per Suppression point)",
+          "text": "Hit Chance (17% from gear, minus 1% per point in Suppression)",
           "stats": [
             "SPELL_HIT"
           ],
@@ -2333,7 +2367,7 @@
       "spec": "Destruction",
       "role": "dps",
       "url": "https://www.wowhead.com/forever/guide/classes/warlock/destruction/stat-priority-pve-dps",
-      "updated": "2026/12/01",
+      "updated": "2026/12/05",
       "priority": [
         {
           "rank": 1,
@@ -2346,15 +2380,6 @@
         },
         {
           "rank": 2,
-          "text": "Crit Chance",
-          "stats": [
-            "CRIT"
-          ],
-          "cap": null,
-          "weight": 0.857
-        },
-        {
-          "rank": 3,
           "text": "Hit Chance (up to 12% from gear with 5/5 Suppression)",
           "stats": [
             "SPELL_HIT"
@@ -2364,6 +2389,15 @@
             "unit": "percent",
             "after": false
           },
+          "weight": 0.857
+        },
+        {
+          "rank": 3,
+          "text": "Crit Chance",
+          "stats": [
+            "CRIT"
+          ],
+          "cap": null,
           "weight": 0.714
         },
         {
@@ -2417,11 +2451,20 @@
       "spec": "Balance",
       "role": "dps",
       "url": "https://www.wowhead.com/forever/guide/classes/druid/balance/stat-priority-pve-dps",
-      "updated": "2026/10/30",
+      "updated": "2026/12/05",
       "priority": [
         {
           "rank": 1,
-          "text": "Hit Chance until 17%",
+          "text": "Spell Penetration - 1.98 sp per Spell Pierce",
+          "stats": [
+            "SPELL_PEN"
+          ],
+          "cap": null,
+          "weight": 1.0
+        },
+        {
+          "rank": 2,
+          "text": "Hit Chance until 17% - 11.73 sp per 1% of hit",
           "stats": [
             "SPELL_HIT"
           ],
@@ -2430,70 +2473,87 @@
             "unit": "percent",
             "after": false
           },
-          "weight": 1.0
+          "weight": 0.9
         },
         {
-          "rank": 2,
+          "rank": 3,
+          "text": "Critical Strike Chance - 10.82 sp per 1% of Critical Strike Chance",
+          "stats": [
+            "CRIT"
+          ],
+          "cap": {
+            "value": 1.0,
+            "unit": "percent",
+            "after": false
+          },
+          "weight": 0.8
+        },
+        {
+          "rank": 4,
+          "text": "Haste - 9.66 sp per 1% of Haste",
+          "stats": [
+            "HASTE"
+          ],
+          "cap": {
+            "value": 1.0,
+            "unit": "percent",
+            "after": false
+          },
+          "weight": 0.7
+        },
+        {
+          "rank": 5,
           "text": "Spell Damage",
           "stats": [
             "SPELL_POWER"
           ],
           "cap": null,
-          "weight": 0.875
+          "weight": 0.6
         },
         {
-          "rank": 3,
-          "text": "Spell Penetration",
+          "rank": 6,
+          "text": "Arcane Damage - 0.62 sp per Arcane Damage",
           "stats": [
-            "SPELL_PEN"
-          ],
-          "cap": null,
-          "weight": 0.75
-        },
-        {
-          "rank": 4,
-          "text": "Critical Strike Chance",
-          "stats": [
-            "CRIT"
-          ],
-          "cap": null,
-          "weight": 0.625
-        },
-        {
-          "rank": 5,
-          "text": "Haste",
-          "stats": [
-            "HASTE"
+            "SCHOOL_DAMAGE"
           ],
           "cap": null,
           "weight": 0.5
         },
         {
-          "rank": 6,
-          "text": "Intellect",
+          "rank": 7,
+          "text": "Nature Damage - 0.38 sp per Nature Damage",
+          "stats": [
+            "SCHOOL_DAMAGE"
+          ],
+          "cap": null,
+          "weight": 0.4
+        },
+        {
+          "rank": 8,
+          "text": "Intellect 0.27 sp per int",
           "stats": [
             "INTELLECT"
           ],
           "cap": null,
-          "weight": 0.375
+          "weight": 0.3
         },
         {
-          "rank": 7,
-          "text": "Spirit",
+          "rank": 9,
+          "text": "Spirit - 0.05 sp per Spirit",
           "stats": [
             "SPIRIT"
           ],
           "cap": null,
-          "weight": 0.25
+          "weight": 0.2
         },
         {
-          "rank": 8,
+          "rank": 10,
           "text": "Stamina",
           "stats": [
             "STAMINA"
           ],
           "cap": null,
-          "weight": 0.125
+          "weight": 0.1
         }
       ],
       "caps": [
@@ -2512,21 +2572,25 @@
       "priority": [
         {
           "rank": 1,
-          "text": "Critical Strike Chance",
+          "text": "1% Critical Strike Chance",
           "stats": [
             "CRIT"
           ],
-          "cap": null,
+          "cap": {
+            "value": 1.0,
+            "unit": "percent",
+            "after": false
+          },
           "weight": 1.0
         },
         {
           "rank": 2,
-          "text": "Hit Chance (8% cap)",
+          "text": "1% Hit Chance (8% cap)",
           "stats": [
             "HIT"
           ],
           "cap": {
-            "value": 8.0,
+            "value": 1.0,
             "unit": "percent",
             "after": false
           },
@@ -2534,12 +2598,12 @@
         },
         {
           "rank": 3,
-          "text": "Reduced Dodge/Parry Chance (6.5% cap)",
+          "text": "1% Reduced Dodge/Parry Chance (6.5% cap)",
           "stats": [
             "EXPERTISE"
           ],
           "cap": {
-            "value": 6.5,
+            "value": 1.0,
             "unit": "percent",
             "after": false
           },
@@ -2547,11 +2611,15 @@
         },
         {
           "rank": 4,
-          "text": "Haste",
+          "text": "1% Haste",
           "stats": [
             "HASTE"
           ],
-          "cap": null,
+          "cap": {
+            "value": 1.0,
+            "unit": "percent",
+            "after": false
+          },
           "weight": 0.7
         },
         {
@@ -2625,7 +2693,7 @@
       "spec": "Feral Tank",
       "role": "tank",
       "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/stat-priority-pve-tank",
-      "updated": "2026/12/02",
+      "updated": "2026/12/06",
       "priority": [
         {
           "rank": 1,
@@ -2638,16 +2706,12 @@
         },
         {
           "rank": 2,
-          "text": "Defense until 440",
+          "text": "Defense (<440 Skill, Thick Hide)",
           "stats": [
             "DEFENSE"
           ],
-          "cap": {
-            "value": 440,
-            "unit": "rating",
-            "after": false
-          },
-          "weight": 0.923
+          "cap": null,
+          "weight": 0.933
         },
         {
           "rank": 3,
@@ -2656,83 +2720,79 @@
             "ARMOR"
           ],
           "cap": null,
-          "weight": 0.846
+          "weight": 0.867
         },
         {
           "rank": 4,
+          "text": "Defense (>440, Thick Hide)",
+          "stats": [
+            "DEFENSE"
+          ],
+          "cap": null,
+          "weight": 0.8
+        },
+        {
+          "rank": 5,
           "text": "Agility",
           "stats": [
             "AGILITY"
           ],
           "cap": null,
-          "weight": 0.769
+          "weight": 0.733
         },
         {
-          "rank": 5,
+          "rank": 6,
           "text": "Avoidance",
           "stats": [
             "AVOIDANCE"
           ],
           "cap": null,
-          "weight": 0.692
-        },
-        {
-          "rank": 6,
-          "text": "Defense after 440",
-          "stats": [
-            "DEFENSE"
-          ],
-          "cap": {
-            "value": 440,
-            "unit": "rating",
-            "after": true
-          },
-          "weight": 0.615
+          "weight": 0.667
         },
         {
           "rank": 7,
-          "text": "Reduced Chance to Be Dodged/Parried",
+          "text": "Defense (Otherwise)",
+          "stats": [
+            "DEFENSE"
+          ],
+          "cap": null,
+          "weight": 0.6
+        },
+        {
+          "rank": 8,
+          "text": "Expertise (Reduced Chance to be Dodged/Parried)",
           "stats": [
             "EXPERTISE"
           ],
           "cap": null,
-          "weight": 0.538
+          "weight": 0.533
         },
         {
-          "rank": 8,
+          "rank": 9,
           "text": "Hit",
           "stats": [
             "HIT"
           ],
           "cap": null,
-          "weight": 0.462
+          "weight": 0.467
         },
         {
-          "rank": 9,
+          "rank": 10,
           "text": "Crit",
           "stats": [
             "CRIT"
           ],
           "cap": null,
-          "weight": 0.385
+          "weight": 0.4
         },
         {
-          "rank": 10,
+          "rank": 11,
           "text": "Haste",
           "stats": [
             "HASTE"
           ],
           "cap": null,
-          "weight": 0.308
-        },
-        {
-          "rank": 11,
-          "text": "Feral Combat Skill",
-          "stats": [
-            "FERAL_AP"
-          ],
-          "cap": null,
-          "weight": 0.231
+          "weight": 0.333
         },
         {
           "rank": 12,
@@ -2741,7 +2801,7 @@
             "WEAPON_DPS"
           ],
           "cap": null,
-          "weight": 0.154
+          "weight": 0.267
         },
         {
           "rank": 13,
@@ -2750,7 +2810,25 @@
             "STRENGTH"
           ],
           "cap": null,
-          "weight": 0.077
+          "weight": 0.2
+        },
+        {
+          "rank": 14,
+          "text": "Agility",
+          "stats": [
+            "AGILITY"
+          ],
+          "cap": null,
+          "weight": 0.133
+        },
+        {
+          "rank": 15,
+          "text": "Feral Combat Skill",
+          "stats": [
+            "FERAL_AP"
+          ],
+          "cap": null,
+          "weight": 0.067
         }
       ],
       "caps": [
@@ -2780,7 +2858,7 @@
         },
         {
           "rank": 2,
-          "text": "Crit Chance",
+          "text": "Critical Strike Chance",
           "stats": [
             "CRIT"
           ],
